@@ -111,7 +111,7 @@ function Build-LibArm64 {
     $so = Join-Path $outDir 'libp0arch.so'
     $c = Join-Path $root 'native\p0arch.c'
     & $clang --target=aarch64-linux-android24 -fPIC -O2 -shared -nostdlib `
-        -Wl,-soname,libp0arch.so -o $so $c
+        '-Wl,-soname,libp0arch.so' -o $so $c
     if ($LASTEXITCODE -ne 0) { throw "clang arm64 failed: $LASTEXITCODE" }
     $so
 }
